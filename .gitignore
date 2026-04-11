@@ -1,0 +1,4 @@
+# Raw camera originals — optimized copies live in assets/img/
+DSC_*.JPG
+DSC_*.jpg
+*.orig.jpg

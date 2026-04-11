@@ -1,101 +1,569 @@
-<!-- Simple static webpage for MTÜ Tegusad teod with military green theming -->
+<!-- Static webpage for MTÜ Tegusad Teod -->
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <title>MTÜ Tegusad teod - English</title>
+    <title>MTÜ Tegusad Teod — English</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="MTÜ Tegusad Teod — promoting national defence awareness, community safety, and social cohesion in Estonia.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/forest-640.webp 640w, assets/img/forest-1280.webp 1280w, assets/img/forest-1920.webp 1920w" imagesizes="100vw">
     <style>
         :root {
-            --bg: #4B5320;
-            --fg: #4B5320;
-            --text: #F0F0F0;
-            --accent: #A0A080;
+            --bg: #11150a;
+            --bg-elev: #1a1f0f;
+            --surface: #222912;
+            --surface-2: #2c3418;
+            --border: #3a4422;
+            --olive: #4B5320;
+            --olive-bright: #6b7a2e;
+            --khaki: #c9b87a;
+            --khaki-bright: #e3d49a;
+            --text: #ecead9;
+            --muted: #9a9684;
+            --radius: 14px;
+            --radius-sm: 8px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: Arial, sans-serif;
-            margin: 2em;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
             background: var(--bg);
             color: var(--text);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(107, 122, 46, 0.18), transparent),
+                radial-gradient(ellipse 60% 40% at 100% 0%, rgba(201, 184, 122, 0.08), transparent);
+            min-height: 100vh;
         }
 
-        header {
-            text-align: center;
-            margin-bottom: 2em;
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 0 1.5em;
         }
 
-        .lang-link {
-            text-align: center;
-            margin-bottom: 1em;
+        /* Top nav */
+        nav.top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5em 0;
         }
 
-        .lang-link a {
-            color: var(--accent);
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.7em;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: var(--text);
             text-decoration: none;
         }
 
-        .lang-link a:hover {
-            text-decoration: underline;
+        .brand svg {
+            width: 28px;
+            height: 28px;
+            flex: none;
         }
 
-        section {
-            background: var(--fg);
-            color: var(--text);
-            padding: 1.5em;
-            border-radius: 8px;
-            max-width: 800px;
-            margin: 0 auto 2em auto;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        .lang-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4em;
+            padding: 0.45em 0.9em;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            color: var(--khaki);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .lang-pill:hover {
+            border-color: var(--khaki);
+            color: var(--khaki-bright);
+            transform: translateY(-1px);
+        }
+
+        /* Hero */
+        header.hero {
+            position: relative;
+            text-align: center;
+            padding: 5em 1.5em 5.5em 1.5em;
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 3em;
+            isolation: isolate;
+            border: 1px solid var(--border);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 35%;
+            filter: grayscale(0.35) brightness(0.55) contrast(1.05);
+        }
+
+        header.hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background:
+                linear-gradient(180deg, rgba(17, 21, 10, 0.45) 0%, rgba(17, 21, 10, 0.82) 75%, rgba(17, 21, 10, 0.95) 100%),
+                linear-gradient(100deg, rgba(75, 83, 32, 0.35) 0%, transparent 55%);
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--khaki);
+            padding: 0.4em 0.9em;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: rgba(201, 184, 122, 0.05);
+            margin-bottom: 1.5em;
         }
 
         h1 {
-            color: var(--accent);
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: clamp(2.2rem, 5vw, 3.3rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin: 0 0 0.5em 0;
+            color: var(--text);
+            letter-spacing: -0.02em;
         }
 
-        h2 {
-            color: var(--accent);
+        .tagline {
+            font-size: 1.1rem;
+            color: var(--muted);
+            max-width: 580px;
+            margin: 0 auto;
+        }
+
+        /* Sections */
+        section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2.2em 2.4em;
+            margin: 0 0 1.8em 0;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        /* About section — ammo close-up texture fading in from the right */
+        section.about {
+            background-image:
+                linear-gradient(90deg, var(--surface) 0%, var(--surface) 35%, rgba(34, 41, 18, 0.6) 75%, rgba(34, 41, 18, 0.35) 100%),
+                image-set(url("assets/img/ammo-1280.webp") type("image/webp"), url("assets/img/ammo-1280.jpg") type("image/jpeg"));
+            background-size: auto, cover;
+            background-position: center, right center;
+            background-repeat: no-repeat;
+            background-blend-mode: normal, multiply;
+        }
+
+        section h2 {
+            font-family: 'Fraunces', Georgia, serif;
+            color: var(--khaki);
+            font-size: 1.7rem;
+            margin: 0 0 0.6em 0;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 0.6em;
+        }
+
+        section h2 svg {
+            width: 22px;
+            height: 22px;
+            color: var(--olive-bright);
+            flex: none;
+        }
+
+        section h3 {
+            color: var(--khaki);
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            margin: 1.8em 0 0.8em 0;
+        }
+
+        section p {
+            margin: 0 0 1em 0;
+            color: var(--text);
+        }
+
+        /* Activities list with custom markers */
+        .activities {
+            list-style: none;
+            padding: 0;
+            margin: 0.5em 0 0 0;
+            display: grid;
+            gap: 0.8em;
+        }
+
+        .activities li {
+            position: relative;
+            padding: 0.9em 1em 0.9em 3em;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .activities li:hover {
+            border-color: var(--olive-bright);
+            transform: translateX(2px);
+        }
+
+        .activities li::before {
+            content: "";
+            position: absolute;
+            left: 1em;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            background: var(--khaki);
+            box-shadow: 0 0 0 3px rgba(201, 184, 122, 0.15);
+        }
+
+        /* Activities + ammo accent two-column layout */
+        .activities-wrap {
+            display: grid;
+            gap: 1.4em;
+            align-items: start;
+        }
+
+        .accent-img {
+            margin: 0;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: inset 0 0 0 1px rgba(201, 184, 122, 0.06), var(--shadow-sm);
+        }
+
+        .accent-img img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(0.9) contrast(1.05);
+        }
+
+        @media (min-width: 720px) {
+            .activities-wrap {
+                grid-template-columns: 1fr 240px;
+                gap: 1.8em;
+            }
+            .accent-img {
+                aspect-ratio: 4 / 5;
+                position: sticky;
+                top: 1.5em;
+            }
+        }
+
+        @media (max-width: 719px) {
+            .accent-img {
+                aspect-ratio: 16 / 10;
+            }
+        }
+
+        /* Footer brass strip */
+        .footer-strip {
+            margin-top: 2em;
+            height: 140px;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 35%, black 65%, transparent 100%);
+            mask-image: linear-gradient(180deg, transparent 0%, black 35%, black 65%, transparent 100%);
+        }
+
+        .footer-strip img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 60%;
+            opacity: 0.4;
+            filter: grayscale(0.5) brightness(0.85);
+        }
+
+        /* Donation highlight */
+        .iban-card {
+            display: grid;
+            gap: 0.4em;
+            padding: 1.2em 1.4em;
+            background: linear-gradient(135deg, rgba(75, 83, 32, 0.35), rgba(201, 184, 122, 0.08));
+            border: 1px solid var(--olive-bright);
+            border-radius: var(--radius-sm);
+            margin: 1em 0;
+        }
+
+        .iban-card .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .iban-card .value {
+            font-family: 'SF Mono', 'Monaco', Consolas, monospace;
+            font-size: 1.15rem;
+            color: var(--khaki-bright);
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+
+        .iban-card .recipient {
+            font-size: 1rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .iban-card .note {
+            font-size: 0.88rem;
+            color: var(--muted);
+            font-style: italic;
+            margin-top: 0.3em;
+        }
+
+        /* Contact grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1em;
+            margin-top: 1em;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 0.9em;
+            align-items: flex-start;
+            padding: 1em 1.1em;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+        }
+
+        .contact-item svg {
+            width: 20px;
+            height: 20px;
+            color: var(--khaki);
+            flex: none;
+            margin-top: 2px;
+        }
+
+        .contact-item .label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.15em;
+        }
+
+        .contact-item .value {
+            color: var(--text);
+            font-size: 0.95rem;
+            word-break: break-word;
+        }
+
+        .contact-item a {
+            color: var(--khaki-bright);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--border);
+            transition: border-color 0.2s ease;
+        }
+
+        .contact-item a:hover {
+            border-bottom-color: var(--khaki);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2.5em 0 2em 0;
+            color: var(--muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 2em;
+        }
+
+        footer .emblem {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--khaki);
+            margin: 0 0.5em;
+            vertical-align: middle;
+        }
+
+        @media (max-width: 600px) {
+            section {
+                padding: 1.6em 1.4em;
+            }
+            header.hero {
+                padding: 3em 1em 3.5em 1em;
+                margin-bottom: 2em;
+            }
+            .footer-strip {
+                height: 100px;
+            }
         }
     </style>
 </head>
 
 <body>
-    <header>
-        <h1>MTÜ Tegusad teod</h1>
-        <div class="lang-link">
-            <a href="index.html">Eesti</a>
+    <div class="container">
+        <nav class="top">
+            <a class="brand" href="#">
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 3 L28 8 V16 C28 22 22 28 16 29 C10 28 4 22 4 16 V8 Z" fill="rgba(107,122,46,0.25)"/>
+                    <path d="M11 16 l4 4 l7 -8"/>
+                </svg>
+                <span>Tegusad Teod</span>
+            </a>
+            <a class="lang-pill" href="index.html">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>
+                Eesti
+            </a>
+        </nav>
+
+        <header class="hero">
+            <div class="hero-bg">
+                <picture>
+                    <source type="image/webp" srcset="assets/img/forest-640.webp 640w, assets/img/forest-1280.webp 1280w, assets/img/forest-1920.webp 1920w" sizes="100vw">
+                    <img src="assets/img/forest-1920.jpg" width="1920" height="1280" alt="" loading="eager" fetchpriority="high" decoding="async">
+                </picture>
+            </div>
+            <span class="eyebrow">Non-profit organization</span>
+            <h1>MTÜ Tegusad Teod</h1>
+            <p class="tagline">National defence awareness, community safety, and social cohesion — for Estonia, together.</p>
+        </header>
+
+        <section class="about">
+            <h2>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                About Us
+            </h2>
+            <p>MTÜ Tegusad Teod is a non-profit organization operating in the public interest, with the aim of promoting national defence awareness, community safety, and social cohesion in Estonia. The organization brings together like-minded individuals who contribute to Estonia's security through cooperation with the Estonian Defence League and other organizations.</p>
+            <h3>Activities</h3>
+            <div class="activities-wrap">
+                <ul class="activities">
+                    <li>Organizes exercises, trainings, hikes, and other joint activities in the field of national defence.</li>
+                    <li>Cooperates with the Estonian Defence League, youth organizations, and security institutions.</li>
+                    <li>Conducts public awareness, educational, and community events.</li>
+                    <li>Promotes cooperation and a sense of unity among its members.</li>
+                    <li>Applies for funding and participates in various projects.</li>
+                </ul>
+                <figure class="accent-img">
+                    <picture>
+                        <source type="image/webp" srcset="assets/img/soldier-320.webp 320w, assets/img/soldier-480.webp 480w, assets/img/soldier-640.webp 640w" sizes="(min-width: 720px) 240px, 100vw">
+                        <img src="assets/img/soldier-640.jpg" width="640" height="960" alt="" loading="lazy" decoding="async">
+                    </picture>
+                </figure>
+            </div>
+        </section>
+
+        <section class="support">
+            <h2>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                Donations
+            </h2>
+            <p>Your donations help us continue and develop our activities. You can support us via bank transfer:</p>
+            <div class="iban-card">
+                <span class="label">Recipient</span>
+                <span class="recipient">MTÜ Tegusad Teod</span>
+                <span class="label" style="margin-top:0.6em">IBAN</span>
+                <span class="value">EE337700771012137083</span>
+                <span class="note">Reference: donation</span>
+            </div>
+        </section>
+
+        <section class="contacts">
+            <h2>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+                Contact
+            </h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M9 17h.01M15 17h.01"/></svg>
+                    <div>
+                        <span class="label">Name</span>
+                        <span class="value">MTÜ Tegusad Teod</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+                    <div>
+                        <span class="label">Registry code</span>
+                        <span class="value">80660064</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <div>
+                        <span class="label">Address</span>
+                        <span class="value">Kumna tee 20a, Kumna küla, Harku vald, Harju maakond, 76614</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                    <div>
+                        <span class="label">Email</span>
+                        <span class="value"><a href="mailto:tegusadteod@outlook.com">tegusadteod@outlook.com</a></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="footer-strip" aria-hidden="true">
+            <picture>
+                <source type="image/webp" srcset="assets/img/brass-640.webp 640w, assets/img/brass-1280.webp 1280w" sizes="100vw">
+                <img src="assets/img/brass-1280.jpg" width="1280" height="853" alt="" loading="lazy" decoding="async">
+            </picture>
         </div>
-    </header>
 
-    <section class="about">
-        <h2>About Us</h2>
-        <p>MTÜ Tegusad Teod is a non-profit organization operating in the public interest, with the aim of promoting national defence awareness, community safety, and social cohesion in Estonia. The organization brings together like-minded individuals who contribute to Estonia’s security through cooperation with the Estonian Defence League and other organizations.</p>
-        <h3>Activities</h3>
-        <ul>
-            <li>Organizes exercises, trainings, hikes, and other joint activities in the field of national defence.</li>
-            <li>Cooperates with the Estonian Defence League, youth organizations, and security institutions.</li>
-            <li>Conducts public awareness, educational, and community events.</li>
-            <li>Promotes cooperation and a sense of unity among its members.</li>
-            <li>Applies for funding and participates in various projects.</li>
-        </ul>
-    </section>
-
-    <section class="support">
-        <h2>Donations</h2>
-        <p>Your donations helps us continue and develop our activities. You can support us via bank transfer:</p>
-        <p><strong>Recipient:</strong> MTÜ Tegusad Teod</p>
-        <p><strong>IBAN:</strong> EE337700771012137083</p>
-        <p><em>Reference: donation</em></p>
-    </section>
-    
-    <section class="contacts">
-        <h2>Contact</h2>
-        <p><strong>Name:</strong> MTÜ Tegusad Teod</p>
-        <p><strong>Registry code:</strong> 80660064</p>
-        <p><strong>Address:</strong> Kumna tee 20a, Kumna küla, Harku vald, Harju maakond, 76614</p>
-        <p><strong>Email:</strong> tegusadteod@outlook.com</p>
-    </section>
+        <footer>
+            MTÜ Tegusad Teod <span class="emblem"></span> Estonia <span class="emblem"></span> In cooperation with the Estonian Defence League
+        </footer>
+    </div>
 </body>
 
 </html>
